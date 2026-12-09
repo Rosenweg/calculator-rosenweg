@@ -9,6 +9,7 @@ import org.fossify.commons.compose.extensions.BooleanPreviewParameterProvider
 import org.fossify.commons.compose.extensions.MyDevices
 import org.fossify.commons.compose.lists.SimpleColumnScaffold
 import org.fossify.commons.compose.settings.PurchaseThankYouPreference
+import org.fossify.commons.compose.settings.RosenwegAbschnitt
 import org.fossify.commons.compose.settings.SettingsGroup
 import org.fossify.commons.compose.settings.SettingsPreferenceComponent
 import org.fossify.commons.compose.settings.SettingsSwitchComponent
@@ -33,12 +34,14 @@ internal fun SettingsScreen(
     onSetupLanguagePress: () -> Unit,
     showCheckmarksOnSwitches: Boolean,
     displayLanguage: String,
-    nachUpdatesSuchen: () -> Unit = {},
+    ueber: () -> Unit = {},
 ) {
     SimpleColumnScaffold(
         title = stringResource(id = org.fossify.commons.R.string.settings),
         goBack = goBack
     ) {
+        // Rosenweg: gemeinsamer Abschnitt (Konto und Nextcloud, Updates, Ueber) ganz oben
+        RosenwegAbschnitt(onUeber = ueber)
         SettingsGroup(title = {
             SettingsTitleTextComponent(text = stringResource(id = org.fossify.commons.R.string.color_customization))
         }) {
@@ -52,12 +55,6 @@ internal fun SettingsScreen(
             SettingsPreferenceComponent(
                 label = stringResource(id = org.fossify.commons.R.string.customize_widget_colors),
                 doOnPreferenceClick = customizeWidgetColors
-            )
-            // Rosenweg Updater: sofort pruefen (RosenwegUpdater.jetztPruefen)
-            SettingsPreferenceComponent(
-                label = stringResource(id = ch.rosenweg4303.updater.R.string.rosenweg_nach_updates_suchen),
-                value = stringResource(id = ch.rosenweg4303.updater.R.string.rosenweg_nach_updates_suchen_text),
-                doOnPreferenceClick = nachUpdatesSuchen
             )
         }
         HorizontalDivider(color = divider_grey)
