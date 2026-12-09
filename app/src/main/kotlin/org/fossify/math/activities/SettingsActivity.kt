@@ -20,6 +20,7 @@ import org.fossify.commons.helpers.IS_CUSTOMIZING_COLORS
 import org.fossify.commons.helpers.isTiramisuPlus
 import org.fossify.math.compose.SettingsScreen
 import org.fossify.math.extensions.config
+import org.fossify.math.extensions.launchAbout
 import org.fossify.math.extensions.launchChangeAppLanguageIntent
 import java.util.Locale
 import kotlin.system.exitProcess
@@ -67,7 +68,7 @@ class SettingsActivity : AppCompatActivity() {
                     },
                     onSetupLanguagePress = ::launchChangeAppLanguageIntent,
                     showCheckmarksOnSwitches = showCheckmarksOnSwitches,
-                    nachUpdatesSuchen = { ch.rosenweg4303.updater.RosenwegUpdater.jetztPruefen(this) },
+                    ueber = { launchAbout() },
                 )
             }
         }
